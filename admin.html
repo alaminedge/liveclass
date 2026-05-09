@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Varsity Live</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f8f9fa; --surface2: #f0f1f3; --border: #e0e2e6;
+  --accent: #4f46e5; --accent2: #6366f1; --text: #1a1a2e; --text-secondary: #6b7280;
+  --error: #ef4444; --success: #22c55e; --warning: #f59e0b; --live: #ef4444;
+  --radius: 12px; --radius-sm: 8px; --transition: 0.2s ease;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar { width: 240px; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; }
+.sidebar-logo { padding: 22px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon { width: 32px; height: 32px; background: var(--live); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.logo-icon svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2.5; }
+.logo-text { font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); }
+.sidebar-nav { padding: 16px 12px; flex: 1; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; color: var(--text-secondary); cursor: pointer; border: none; background: none; width: 100%; font-family: 'Inter', sans-serif; font-size: 0.86rem; font-weight: 500; transition: all var(--transition); }
+.nav-item:hover { background: var(--surface2); color: var(--text); }
+.nav-item.active { background: rgba(79,70,229,0.1); color: var(--accent); font-weight: 600; }
+.nav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.sidebar-footer { padding: 14px 12px; border-top: 1px solid var(--border); }
+.btn-logout { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); background: white; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 500; cursor: pointer; color: var(--text-secondary); font-family: 'Inter', sans-serif; width: 100%; transition: all var(--transition); }
+.btn-logout:hover { border-color: var(--error); color: var(--error); }
+
+/* Main */
+.main { margin-left: 240px; flex: 1; }
+.topbar { padding: 18px 28px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.topbar-title { font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1rem; }
+
+/* Panels */
+.panel { display: none; padding: 28px; }
+.panel.active { display: block; }
+
+/* Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; }
+.stat-val { font-family: 'Lexend', sans-serif; font-size: 2rem; font-weight: 800; color: var(--text); }
+.stat-val.live { color: var(--live); }
+.stat-label { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; font-weight: 600; }
+
+/* Section */
+.sect-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+.sect-title { font-family: 'Lexend', sans-serif; font-size: 0.95rem; font-weight: 700; }
+
+/* Table */
+.table-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+table { width: 100%; border-collapse: collapse; }
+th { padding: 10px 14px; text-align: left; font-size: 0.68rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); background: var(--surface); }
+td { padding: 10px 14px; font-size: 0.84rem; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+.td-name { font-weight: 600; }
+.td-actions { display: flex; gap: 6px; }
+
+/* Buttons */
+.btn-primary { padding: 9px 20px; background: var(--accent); color: white; border: none; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+.btn-primary:hover { background: #4338ca; }
+.btn-danger { padding: 6px 12px; background: rgba(239,68,68,0.08); color: var(--error); border: 1px solid rgba(239,68,68,0.2); border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+.btn-success { padding: 6px 12px; background: rgba(34,197,94,0.08); color: var(--success); border: 1px solid rgba(34,197,94,0.2); border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+.btn-outline { padding: 6px 12px; border: 1px solid var(--border); background: white; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; color: var(--text-secondary); }
+
+/* Badges */
+.badge { padding: 3px 8px; border-radius: 5px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.badge-approved { background: rgba(34,197,94,0.1); color: var(--success); }
+.badge-pending { background: rgba(245,158,11,0.1); color: var(--warning); }
+.badge-blocked { background: rgba(239,68,68,0.1); color: var(--error); }
+.badge-admin { background: rgba(79,70,229,0.1); color: var(--accent); }
+
+/* Form */
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.form-input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 0.88rem; font-family: 'Inter', sans-serif; outline: none; transition: all var(--transition); }
+.form-input:focus { border-color: var(--accent); }
+.form-error { color: var(--error); font-size: 0.78rem; margin-top: 4px; display: none; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 480px; padding: 28px; }
+.modal-title { font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 20px; }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--text); color: white; padding: 12px 20px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; z-index: 999; transform: translateY(100px); opacity: 0; transition: all 0.3s; }
+.toast.show { transform: none; opacity: 1; }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .panel { padding: 16px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <a href="/admin.html" class="sidebar-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+    <span class="logo-text">Varsity Live</span>
+  </a>
+  <nav class="sidebar-nav">
+    <button class="nav-item active" onclick="showPanel('dashboard')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item" onclick="showPanel('stream')">
+      <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Stream
+    </button>
+    <button class="nav-item" onclick="showPanel('users')">
+      <svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Users
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn-logout" onclick="logout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      Sign Out
+    </button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <span class="topbar-title" id="topbarTitle">Dashboard</span>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="panel active" id="panel-dashboard">
+    <div class="stats-grid" id="dashStats">
+      <div class="stat-card"><div class="stat-val" id="dTotal">—</div><div class="stat-label">Total Users</div></div>
+      <div class="stat-card"><div class="stat-val" id="dApproved">—</div><div class="stat-label">Approved</div></div>
+      <div class="stat-card"><div class="stat-val" id="dBlocked">—</div><div class="stat-label">Blocked</div></div>
+      <div class="stat-card"><div class="stat-val live" id="dViewers">—</div><div class="stat-label">Live Viewers</div></div>
+    </div>
+  </div>
+
+  <!-- Stream -->
+  <div class="panel" id="panel-stream">
+    <div class="sect-header"><span class="sect-title">Manage Stream</span></div>
+    <div id="streamStatus" style="margin-bottom:20px"></div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px">
+      <div class="form-group"><label class="form-label">Stream Title</label><input type="text" class="form-input" id="streamTitle" placeholder="e.g. Chemistry Live Class"></div>
+      <div class="form-group"><label class="form-label">Stream URL</label><input type="text" class="form-input" id="streamUrl" placeholder="YouTube / StreamYard / Vimeo link"></div>
+      <div class="form-group"><label class="form-label">Description (optional)</label><input type="text" class="form-input" id="streamDesc" placeholder="Brief description"></div>
+      <div class="form-error" id="streamError"></div>
+      <button class="btn-primary" id="streamBtn" onclick="startStream()">Start Live Stream</button>
+    </div>
+  </div>
+
+  <!-- Users -->
+  <div class="panel" id="panel-users">
+    <div class="sect-header"><span class="sect-title">All Users</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+      <tbody id="usersTable"></tbody>
+    </table></div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '/api';
+const token = localStorage.getItem('vlive_token');
+const user = JSON.parse(localStorage.getItem('vlive_user') || 'null');
+
+if (!token || !user || !user.is_admin) window.location.href = '/';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => { if (n.getAttribute('onclick')?.includes("'"+name+"'")) n.classList.add('active'); });
+  document.getElementById('topbarTitle').textContent = { dashboard:'Dashboard', stream:'Manage Stream', users:'Users' }[name];
+  if (name === 'dashboard') loadDashboard();
+  if (name === 'stream') loadStream();
+  if (name === 'users') loadUsers();
+}
+
+function logout() {
+  localStorage.removeItem('vlive_token');
+  localStorage.removeItem('vlive_user');
+  window.location.href = '/';
+}
+
+// ─── Dashboard ─────────────────────────
+async function loadDashboard() {
+  const res = await fetch(`${API}/admin/stats`, { headers: { Authorization: `Bearer ${token}` } });
+  const data = await res.json();
+  document.getElementById('dTotal').textContent = data.total_users;
+  document.getElementById('dApproved').textContent = data.approved_users;
+  document.getElementById('dBlocked').textContent = data.blocked_users;
+  document.getElementById('dViewers').textContent = data.current_viewers;
+  document.getElementById('dViewers').classList.toggle('live', data.is_live);
+}
+
+// ─── Stream ────────────────────────────
+async function loadStream() {
+  const res = await fetch(`${API}/stream`, { headers: { Authorization: `Bearer ${token}` } });
+  const data = await res.json();
+  if (data.active) {
+    document.getElementById('streamStatus').innerHTML = `<div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-sm);padding:14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">
+      <span><strong style="color:var(--live)">Live Now:</strong> ${escHtml(data.stream.title)} (${data.viewer_count} watching)</span>
+      <button class="btn-danger" onclick="endStream(${data.stream.id})">End Stream</button>
+    </div>`;
+    document.getElementById('streamBtn').style.display = 'none';
+  } else {
+    document.getElementById('streamStatus').innerHTML = '';
+    document.getElementById('streamBtn').style.display = 'inline-flex';
+  }
+}
+
+async function startStream() {
+  const title = document.getElementById('streamTitle').value.trim();
+  const stream_url = document.getElementById('streamUrl').value.trim();
+  const description = document.getElementById('streamDesc').value.trim();
+  const errEl = document.getElementById('streamError');
+  if (!title || !stream_url) { errEl.textContent = 'Title and URL required'; errEl.style.display = 'block'; return; }
+  const btn = document.getElementById('streamBtn');
+  btn.disabled = true; btn.textContent = 'Starting...';
+  const res = await fetch(`${API}/admin/stream`, { method:'POST', headers:{'Content-Type':'application/json', Authorization:`Bearer ${token}`}, body:JSON.stringify({title,stream_url,description,platform:'other'}) });
+  const data = await res.json();
+  btn.disabled = false; btn.textContent = 'Start Live Stream';
+  if (!res.ok) { errEl.textContent = data.error; errEl.style.display = 'block'; return; }
+  showToast('Stream is now live!');
+  loadStream();
+}
+
+async function endStream(id) {
+  if (!confirm('End the current stream?')) return;
+  await fetch(`${API}/admin/stream/${id}/end`, { method:'PUT', headers:{ Authorization: `Bearer ${token}` } });
+  showToast('Stream ended');
+  loadStream();
+}
+
+// ─── Users ─────────────────────────────
+async function loadUsers() {
+  const res = await fetch(`${API}/admin/users`, { headers: { Authorization: `Bearer ${token}` } });
+  const users = await res.json();
+  document.getElementById('usersTable').innerHTML = users.map(u => {
+    let statusBadge = u.is_blocked ? '<span class="badge badge-blocked">Blocked</span>' : u.is_approved ? '<span class="badge badge-approved">Approved</span>' : '<span class="badge badge-pending">Pending</span>';
+    if (u.is_admin) statusBadge += ' <span class="badge badge-admin">Admin</span>';
+    return `<tr>
+      <td class="td-name">${escHtml(u.name)}</td>
+      <td style="color:var(--text-secondary);font-size:0.8rem">${escHtml(u.email)}</td>
+      <td>${statusBadge}</td>
+      <td style="font-size:0.78rem;color:var(--text-secondary)">${new Date(u.created_at).toLocaleDateString()}</td>
+      <td><div class="td-actions">
+        ${!u.is_admin ? `
+          ${!u.is_approved ? `<button class="btn-success" onclick="approveUser(${u.id})">Approve</button>` : ''}
+          <button class="btn-danger" onclick="toggleBlock(${u.id})">${u.is_blocked ? 'Unblock' : 'Block'}</button>
+        ` : ''}
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+
+async function approveUser(id) {
+  await fetch(`${API}/admin/users/${id}/approve`, { method:'PUT', headers:{ Authorization: `Bearer ${token}` } });
+  loadUsers(); showToast('User approved');
+}
+
+async function toggleBlock(id) {
+  const res = await fetch(`${API}/admin/users/${id}/block`, { method:'PUT', headers:{ Authorization: `Bearer ${token}` } });
+  const data = await res.json();
+  loadUsers(); showToast(data.blocked ? 'User blocked' : 'User unblocked');
+}
+
+function escHtml(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+// Init
+loadDashboard();
+</script>
+</body>
+</html>
