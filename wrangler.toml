@@ -5,4 +5,4 @@ pages_build_output_dir = "."
 [[d1_databases]]
 binding = "DB"
 database_name = "varsity-live-db"
-database_id = "33eb653e-f209-4cdb-af13-be0293e0a863"
+database_id = "2496ec2b-fdae-4f9e-9e52-2eb6eb19b5b3"
