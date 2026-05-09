@@ -1,0 +1,8 @@
+name = "varsity-live"
+compatibility_date = "2024-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "varsity-live-db"
+database_id = "33eb653e-f209-4cdb-af13-be0293e0a863"
